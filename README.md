@@ -1,7 +1,10 @@
-> **社区修复版 / Community revival fork**
-> 本仓库 fork 自已停止维护的 [QCMaxcer/InfiniteGUI-Minecraft-DLL](https://github.com/QCMaxcer/InfiniteGUI-Minecraft-DLL)，在原代码基础上继续修复 Bug、补齐构建依赖。
-> 原始版权与 MIT 许可声明保留，原作者 QCMaxcer 与本 fork 无关；下方 Disclaimer 仍然完全适用。
-> 构建：见 [docs/BUILD.md](docs/BUILD.md)（依赖已内置）。修复记录：见 [CHANGELOG.md](CHANGELOG.md)。
+> **社区续维护版 / Community-maintained fork of the legacy open-source repo**
+>
+> 本仓库接续已停止维护的旧版开源仓库 [QCMaxcer/InfiniteGUI-Minecraft-DLL](https://github.com/QCMaxcer/InfiniteGUI-Minecraft-DLL)（上游最后提交 2026-09-12，README 已标注「不再维护」），只在这份**旧版开源代码**上修复 Bug、补齐构建依赖。
+>
+> **新版 InfiniteGUI 已闭源并商业化，与本仓库无关**，官网：[www.infinitegui.top](https://www.infinitegui.top)。本仓库不包含、不代理、也不提供新版闭源产品的任何代码、服务或授权；新版与本仓库之间没有代码或商业关系。
+>
+> 许可证：本仓库新增与修改部分为 **Apache-2.0**（[LICENSE.txt](LICENSE.txt)），沿自上游的代码仍为 **MIT** 并已在 [NOTICE](NOTICE) 中保留原始声明。构建见 [docs/BUILD.md](docs/BUILD.md)，修复记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 
@@ -27,7 +30,16 @@ InfiniteGui 仅用于绘制独立的叠加界面（Overlay），与游戏逻辑�
 
 ## ⚠️ 项目维护状态 | Maintenance Status
 
-**该项目不再继续维护更新。新版 InfiniteGUI 已闭源，请访问 [无限Gui Client](https://www.Infinitegui.top) 获取详情。**
+**上游仓库已停止维护；本仓库在旧版开源代码上继续维护。**
+
+| | 说明 |
+| --- | --- |
+| 上游仓库 | [QCMaxcer/InfiniteGUI-Minecraft-DLL](https://github.com/QCMaxcer/InfiniteGUI-Minecraft-DLL)，最后提交 2026-09-12，README 声明不再维护 |
+| 新版产品 | InfiniteGUI 新版已**闭源并商业化**，官网 [www.infinitegui.top](https://www.infinitegui.top)，**与本仓库无关** |
+| 本仓库 | 旧版**开源代码**的社区续维护分支：修 Bug、补依赖、保持可编译；不附带新版闭源功能或商业授权 |
+| 当前状态 | **维护中**，改动见 [CHANGELOG.md](CHANGELOG.md) |
+
+> 本仓库不是上游官方仓库，也不代表新版闭源产品；引用本仓库时请注明「旧版开源代码社区维护分支」。
 
 ---
 
@@ -153,4 +165,17 @@ C++ 标准：C++17 或更高
 请将生成**glew32.dll**放入**C:\Windows\System32**中。
 使用注入程序，如[CheatEngine](https://www.cheatengine.org/ "CheatEngine官方网站")，将**InfiniteGUI-DLL.dll**注入到Minecraft中即可使用。
 
+---
 
+## 📄 License | 许可证
+
+- **本仓库新增与修改的代码**：[Apache License 2.0](LICENSE.txt)
+- **沿自上游 [QCMaxcer/InfiniteGUI-Minecraft-DLL](https://github.com/QCMaxcer/InfiniteGUI-Minecraft-DLL) 的原始代码**：MIT License，原始版权与许可声明完整保留在 [NOTICE](NOTICE) 中（MIT 允许再许可，但要求保留原声明）
+- **第三方组件**（各自保留原许可，详见 [NOTICE](NOTICE)）：
+  - Dear ImGui、nlohmann/json、stb、Detours — MIT
+  - GLEW — Modified BSD License / MIT
+  - minHook — BSD 2-Clause
+  - 阿里巴巴普惠体 — 免费商用字体（字体数据内嵌于源码）
+- 上游与新版 InfiniteGUI 的商标、名称及闭源产品授权不属于本仓库
+
+---

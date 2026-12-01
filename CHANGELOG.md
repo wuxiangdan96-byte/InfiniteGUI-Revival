@@ -19,5 +19,12 @@
 
 ### Changed
 
+- **许可证变更**：本仓库新增与修改部分改为 Apache License 2.0（`LICENSE.txt`）；沿自上游的代码仍为 MIT，
+  原始版权与许可声明保留在新增的 `NOTICE` 中（MIT 允许再许可，但要求保留原声明）。第三方组件许可在
+  `NOTICE` 中逐项列出。
+- README 重写「维护状态」章节：明确本仓库是**已停止维护的旧版开源仓库**的社区续维护分支；新版 InfiniteGUI
+  已闭源并商业化（[www.infinitegui.top](https://www.infinitegui.top)），与本仓库无代码或商业关系。
+
+
 - 内置 `third_party/`（GLEW 2.1.0、nlohmann/json、stb_image），修正 vcxproj 中指向已删除 `gl/` 目录的条目，
   克隆后可直接 `Release|x64` 编译。
