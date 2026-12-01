@@ -38,6 +38,26 @@ static bool IsClipCursorSmallerThanScreen(int margin = 8)
 	return false;
 }
 
+// Minecraft 1.8.x (LWJGL2) can host the GL context in a child window, so a strict
+// handle_window == GetForegroundWindow() check reports "not focused" while the game
+// is in the foreground. Accept the same process as well.
+static bool IsGameWindowActive(HWND gameWnd)
+{
+	if (!gameWnd || !IsWindow(gameWnd))
+		return false;
+	const HWND fg = GetForegroundWindow();
+	if (!fg)
+		return false;
+	if (fg == gameWnd || IsChild(fg, gameWnd) || IsChild(gameWnd, fg))
+		return true;
+	if (GetAncestor(gameWnd, GA_ROOT) == fg || GetAncestor(fg, GA_ROOT) == gameWnd)
+		return true;
+	DWORD fgPid = 0, gamePid = 0;
+	GetWindowThreadProcessId(fg, &fgPid);
+	GetWindowThreadProcessId(gameWnd, &gamePid);
+	return fgPid != 0 && fgPid == gamePid;
+}
+
 static bool IsFullScreen()
 {
 	const int screenW = GetSystemMetrics(SM_CXSCREEN);
@@ -69,7 +89,7 @@ void GameStateDetector::Update()
 	else
 		windowState = NormalWindow;
 
-	isInGameWindow = opengl_hook::handle_window == GetForegroundWindow();
+	isInGameWindow = IsGameWindowActive(opengl_hook::handle_window);
 
 	if (currentState != lastState)
 	{
@@ -170,7 +190,7 @@ static bool IsCursorHidden(const CURSORINFO& ci)
 
 bool GameStateDetector::IsMouseCursorVisible()
 {
-	CURSORINFO ci;
+	CURSORINFO ci{};
 	ci.cbSize = sizeof(ci);
 
 	if (GetCursorInfo(&ci))

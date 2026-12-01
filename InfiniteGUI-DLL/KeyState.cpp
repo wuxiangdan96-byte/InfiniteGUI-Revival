@@ -5,7 +5,7 @@
 
 bool KeyState::GetKeyClick(int key)
 {
-	if (key <= 0)
+	if (key <= 0 || key >= 512)
 		return false;
 	//static bool PrevKeyState[512] = { false };
 
@@ -167,9 +167,10 @@ void KeyState::SetKeyClick(int key, int sleep, int mode)
 		{
 			input.type = INPUT_KEYBOARD;
 			input.ki.wVk = key;
-			input.ki.dwFlags = KEYEVENTF_KEYUP;
-			SendInput(1, &input, sizeof(INPUT));
 			input.ki.dwFlags = 0;
+			SendInput(1, &input, sizeof(INPUT));
+			if (sleep > 0) Sleep(sleep);
+			input.ki.dwFlags = KEYEVENTF_KEYUP;
 			SendInput(1, &input, sizeof(INPUT));
 		}
 		break;

@@ -84,6 +84,6 @@ private:
     int centerLevel = 1;
 
     float movementThreshold = 1.0f; // 小于这个视为静止，用于防抖动
-    float cameraSpeed;    // 鼠标移动速度
-    bool cameraMoving;
+    float cameraSpeed = 0.0f;    // 鼠标移动速度
+    bool cameraMoving = false;
 };
