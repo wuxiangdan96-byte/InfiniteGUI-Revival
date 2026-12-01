@@ -1,3 +1,10 @@
+> **社区修复版 / Community revival fork**
+> 本仓库 fork 自已停止维护的 [QCMaxcer/InfiniteGUI-Minecraft-DLL](https://github.com/QCMaxcer/InfiniteGUI-Minecraft-DLL)，在原代码基础上继续修复 Bug、补齐构建依赖。
+> 原始版权与 MIT 许可声明保留，原作者 QCMaxcer 与本 fork 无关；下方 Disclaimer 仍然完全适用。
+> 构建：见 [docs/BUILD.md](docs/BUILD.md)（依赖已内置）。修复记录：见 [CHANGELOG.md](CHANGELOG.md)。
+
+---
+
 # 无限GUI DLL  
 > A dynamic-link library for injecting HUD overlays into Java Edition Minecraft  
 > 一个用于向 Java 版 Minecraft 注入信息显示层（HUD）的动态链接库
